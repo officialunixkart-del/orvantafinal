@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1850" width="850" height="1850">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180e07"/>
+      <stop offset="50%" stop-color="#24140b"/>
+      <stop offset="100%" stop-color="#3d1f0f"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="850" height="1850" fill="url(#bg4)"/>
+
+  <!-- Top Mobile Browser Bar -->
+  <rect x="0" y="0" width="850" height="120" fill="#0d0704"/>
+  <rect x="50" y="45" width="750" height="55" rx="27" fill="#2d170d"/>
+  <circle cx="90" cy="72" r="8" fill="#10B981"/>
+  <text x="120" y="78" fill="#fdba74" font-family="sans-serif" font-size="22" font-weight="600">https://bistro.orvanta.agency</text>
+
+  <!-- Restro Header -->
+  <text x="60" y="195" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="900" letter-spacing="2">GOURMET • BISTRO</text>
+  <rect x="650" y="165" width="140" height="42" rx="21" fill="url(#orange)"/>
+  <text x="675" y="193" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="800">Book Table</text>
+
+  <!-- Hero Dish -->
+  <rect x="50" y="240" width="750" height="420" rx="32" fill="#2a160e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="90" y="320" fill="url(#orange)" font-family="sans-serif" font-size="22" font-weight="800">AUTHENTIC WOOD-FIRED TASTE</text>
+  <text x="90" y="395" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="900">Artisan Italian</text>
+  <text x="90" y="460" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="900">&amp; Dining Experience</text>
+  <text x="90" y="520" fill="#fdba74" font-family="sans-serif" font-size="24">Fresh handmade pasta, Neapolitan pizzas &amp; fine wine.</text>
+  
+  <rect x="90" y="555" width="220" height="60" rx="30" fill="url(#orange)"/>
+  <text x="130" y="595" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="800">Explore Menu →</text>
+
+  <!-- Menu Highlights -->
+  <text x="60" y="720" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="800">Chef Specials</text>
+
+  <rect x="50" y="760" width="750" height="180" rx="24" fill="#26130b" stroke="#431407"/>
+  <text x="80" y="825" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="800">Truffle Tagliolini Pasta</text>
+  <text x="80" y="870" fill="#fdba74" font-family="sans-serif" font-size="22">Black winter truffle, aged parmesan, butter emulsion</text>
+  <text x="80" y="915" fill="url(#orange)" font-family="sans-serif" font-size="28" font-weight="900">$28.00</text>
+
+  <rect x="50" y="970" width="750" height="180" rx="24" fill="#26130b" stroke="#431407"/>
+  <text x="80" y="1035" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="800">Neapolitan Burrata Pizza</text>
+  <text x="80" y="1080" fill="#fdba74" font-family="sans-serif" font-size="22">San Marzano tomatoes, fresh burrata, basil pesto</text>
+  <text x="80" y="1125" fill="url(#orange)" font-family="sans-serif" font-size="28" font-weight="900">$24.00</text>
+
+  <!-- Reservations & WhatsApp Order -->
+  <rect x="50" y="1190" width="750" height="260" rx="28" fill="#1e3a1f" stroke="#22c55e" stroke-opacity="0.3"/>
+  <text x="90" y="1260" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="800">💬 Instant WhatsApp Table Booking</text>
+  <text x="90" y="1310" fill="#bbf7d0" font-family="sans-serif" font-size="24">Reserve your favorite table in 30 seconds with 0 wait time.</text>
+  <rect x="90" y="1345" width="260" height="60" rx="30" fill="#22c55e"/>
+  <text x="130" y="1385" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="800">Reserve via WhatsApp</text>
+
+  <!-- Location Map Banner -->
+  <rect x="50" y="1480" width="750" height="240" rx="28" fill="#24140b"/>
+  <text x="425" y="1560" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800">📍 Connaught Place, New Delhi</text>
+  <text x="425" y="1610" text-anchor="middle" fill="#fdba74" font-family="sans-serif" font-size="22">Open Daily: 12:00 PM – 11:30 PM</text>
+</svg>
+

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="servGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="760" fill="#F8FAFC" />
+
+  <!-- Top bar -->
+  <text x="24" y="55" font-family="system-ui, sans-serif" font-size="11" fill="#0284C7">YOUR HOME ASSISTANT</text>
+  <text x="24" y="80" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="#0F172A">Book A Service</text>
+
+  <!-- Banner -->
+  <rect x="20" y="105" width="320" height="135" rx="20" fill="url(#servGrad)" />
+  <text x="40" y="145" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">EXPERT HOME REPAIRS</text>
+  <text x="40" y="170" font-family="system-ui, sans-serif" font-size="12" fill="#BAE6FD">Verified technicians in 60 mins</text>
+  <rect x="40" y="185" width="115" height="32" rx="16" fill="#FFFFFF" />
+  <text x="56" y="206" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#0369A1">Book Repair</text>
+
+  <!-- Categories -->
+  <rect x="20" y="260" width="65" height="70" rx="16" fill="#E0F2FE" />
+  <text x="28" y="300" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0369A1">Electrician</text>
+  <rect x="100" y="260" width="65" height="70" rx="16" fill="#EDE9FE" />
+  <text x="110" y="300" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#6D28D9">Plumbing</text>
+  <rect x="180" y="260" width="65" height="70" rx="16" fill="#ECFDF5" />
+  <text x="190" y="300" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#047857">Cleaning</text>
+  <rect x="260" y="260" width="65" height="70" rx="16" fill="#FEF3C7" />
+  <text x="272" y="300" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#B45309">AC Repair</text>
+
+  <!-- Top Pros List -->
+  <text x="24" y="365" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#0F172A">Recommended For You</text>
+
+  <rect x="20" y="385" width="320" height="90" rx="18" fill="#FFFFFF" stroke="#E2E8F0" />
+  <rect x="35" y="400" width="60" height="60" rx="14" fill="#E0F2FE" />
+  <text x="110" y="420" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#0F172A">Deep Home Cleaning</text>
+  <text x="110" y="440" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">3 BHK • 4.9 ★ (1.2k reviews)</text>
+  <text x="110" y="462" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#0284C7">₹1,299</text>
+  <rect x="250" y="440" width="75" height="26" rx="8" fill="#0284C7" />
+  <text x="264" y="457" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">SELECT</text>
+
+  <rect x="20" y="490" width="320" height="90" rx="18" fill="#FFFFFF" stroke="#E2E8F0" />
+  <rect x="35" y="505" width="60" height="60" rx="14" fill="#EDE9FE" />
+  <text x="110" y="525" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#0F172A">AC Power Saver Service</text>
+  <text x="110" y="545" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">Full jet service • 4.8 ★</text>
+  <text x="110" y="567" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#0284C7">₹499</text>
+  <rect x="250" y="545" width="75" height="26" rx="8" fill="#0284C7" />
+  <text x="264" y="562" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">SELECT</text>
+
+  <!-- Guarantee Badge -->
+  <rect x="20" y="595" width="320" height="60" rx="16" fill="#F0FDF4" stroke="#BBF7D0" />
+  <circle cx="50" cy="625" r="14" fill="#22C55E" />
+  <text x="75" y="620" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#15803D">ORVANTA Service Guarantee</text>
+  <text x="75" y="638" font-family="system-ui, sans-serif" font-size="10" fill="#166534">30-day rework warranty included</text>
+
+  <!-- Bottom Nav -->
+  <rect x="0" y="690" width="360" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <circle cx="60" cy="725" r="12" fill="#0284C7" />
+  <circle cx="140" cy="725" r="10" fill="#CBD5E1" />
+  <circle cx="220" cy="725" r="10" fill="#CBD5E1" />
+  <circle cx="300" cy="725" r="10" fill="#CBD5E1" />
+</svg>
+

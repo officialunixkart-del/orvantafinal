@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1850" width="850" height="1850">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="50%" stop-color="#140b24"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="850" height="1850" fill="url(#bg3)"/>
+
+  <!-- Top Mobile Browser Bar -->
+  <rect x="0" y="0" width="850" height="120" fill="#000000"/>
+  <rect x="50" y="45" width="750" height="55" rx="27" fill="#18181b"/>
+  <circle cx="90" cy="72" r="8" fill="#10B981"/>
+  <text x="120" y="78" fill="#a1a1aa" font-family="sans-serif" font-size="22" font-weight="600">https://portfolio.orvanta.agency</text>
+
+  <!-- Agency Brand -->
+  <text x="60" y="195" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="900">STUDIO • CREATIVE</text>
+  <rect x="710" y="165" width="80" height="40" rx="10" fill="#27272a"/>
+  <text x="732" y="191" fill="#ffffff" font-family="sans-serif" font-size="20">MENU</text>
+
+  <!-- Big Hero Typography -->
+  <text x="60" y="320" fill="#a1a1aa" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="2">DIGITAL EXPERIENCE DESIGN</text>
+  <text x="60" y="410" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="900">Crafting</text>
+  <text x="60" y="490" fill="url(#purple)" font-family="sans-serif" font-size="68" font-weight="900">Unforgettable</text>
+  <text x="60" y="570" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="900">Web Brands</text>
+
+  <!-- Interactive Project Showcase Card 1 -->
+  <rect x="50" y="650" width="750" height="380" rx="32" fill="#18181b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="80" y="680" width="690" height="230" rx="22" fill="url(#purple)" fill-opacity="0.25"/>
+  <text x="90" y="960" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">Nike Vision Redesign</text>
+  <text x="90" y="1000" fill="#a1a1aa" font-family="sans-serif" font-size="22">3D WebGL • Motion Design • 2026</text>
+
+  <!-- Interactive Project Showcase Card 2 -->
+  <rect x="50" y="1060" width="750" height="380" rx="32" fill="#18181b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="80" y="1090" width="690" height="230" rx="22" fill="#3B82F6" fill-opacity="0.25"/>
+  <text x="90" y="1370" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">Tesla Energy Portal</text>
+  <text x="90" y="1410" fill="#a1a1aa" font-family="sans-serif" font-size="22">Architecture • Full-Stack React • 2026</text>
+
+  <!-- Awards Strip -->
+  <rect x="50" y="1480" width="750" height="260" rx="32" fill="#111113" stroke="#27272a"/>
+  <text x="425" y="1550" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="800">🏆 Recognitions &amp; Honors</text>
+  <text x="425" y="1605" text-anchor="middle" fill="url(#purple)" font-family="sans-serif" font-size="26" font-weight="700">Awwwards Site of the Day • FWA of the Day</text>
+  <text x="425" y="1655" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="22">CSS Design Awards Best UI / UX 2025-2026</text>
+</svg>
+

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="760" fill="#0F172A" />
+
+  <!-- Top bar -->
+  <text x="24" y="60" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#94A3B8">Welcome back,</text>
+  <text x="24" y="85" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">Aryan Sharma</text>
+  <circle cx="320" cy="70" r="18" fill="#1E293B" />
+  <circle cx="320" cy="70" r="8" fill="#6366F1" />
+
+  <!-- Balance Card -->
+  <rect x="20" y="115" width="320" height="180" rx="24" fill="url(#finGrad)" />
+  <text x="40" y="150" font-family="system-ui, sans-serif" font-size="12" fill="#C7D2FE">Total Portfolio Balance</text>
+  <text x="40" y="190" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#FFFFFF">₹1,45,280.50</text>
+  <text x="40" y="215" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#86EFAC">+14.6% this month</text>
+  <text x="40" y="265" font-family="monospace" font-size="12" fill="#E0E7FF">••••  ••••  ••••  4892</text>
+  <text x="270" y="265" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">VISA</text>
+
+  <!-- Quick Actions -->
+  <rect x="25" y="315" width="65" height="65" rx="18" fill="#1E293B" />
+  <text x="38" y="352" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Send</text>
+  <rect x="105" y="315" width="65" height="65" rx="18" fill="#1E293B" />
+  <text x="114" y="352" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Receive</text>
+  <rect x="185" y="315" width="65" height="65" rx="18" fill="#1E293B" />
+  <text x="198" y="352" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Invest</text>
+  <rect x="265" y="315" width="65" height="65" rx="18" fill="#1E293B" />
+  <text x="278" y="352" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">Bills</text>
+
+  <!-- Recent Transactions -->
+  <text x="24" y="420" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">Recent Activity</text>
+  
+  <rect x="20" y="440" width="320" height="68" rx="16" fill="#1E293B" />
+  <circle cx="50" cy="474" r="18" fill="#312E81" />
+  <text x="80" y="468" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Apple Store</text>
+  <text x="80" y="488" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">Subscription • 2m ago</text>
+  <text x="270" y="478" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#F87171">-₹999</text>
+
+  <rect x="20" y="520" width="320" height="68" rx="16" fill="#1E293B" />
+  <circle cx="50" cy="554" r="18" fill="#064E3B" />
+  <text x="80" y="548" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Client Payout</text>
+  <text x="80" y="568" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">UPI Transfer • Today</text>
+  <text x="250" y="558" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#4ADE80">+₹28,500</text>
+
+  <rect x="20" y="600" width="320" height="68" rx="16" fill="#1E293B" />
+  <circle cx="50" cy="634" r="18" fill="#312E81" />
+  <text x="80" y="628" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Netflix Premium</text>
+  <text x="80" y="648" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">Entertainment • Yesterday</text>
+  <text x="270" y="638" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#F87171">-₹649</text>
+
+  <!-- Bottom Nav -->
+  <rect x="0" y="690" width="360" height="70" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+  <circle cx="60" cy="725" r="12" fill="#6366F1" />
+  <circle cx="140" cy="725" r="10" fill="#334155" />
+  <circle cx="220" cy="725" r="10" fill="#334155" />
+  <circle cx="300" cy="725" r="10" fill="#334155" />
+</svg>
+
