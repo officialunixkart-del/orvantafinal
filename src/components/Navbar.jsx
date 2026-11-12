@@ -24,8 +24,11 @@ export default function Navbar({ onQuoteClick }) {
 
   const scrollTo = (id) => {
     setIsMobileOpen(false)
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    // Small delay so mobile menu closes before scroll starts
+    setTimeout(() => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 150)
   }
 
   return (
@@ -107,14 +110,14 @@ export default function Navbar({ onQuoteClick }) {
               animate={{ opacity: 1, height: 'auto', y: 0 }}
               exit={{ opacity: 0, height: 0, y: -6 }}
               transition={{ duration: 0.25 }}
-              className="lg:hidden overflow-hidden border-t border-black/5 px-4 pt-3 pb-5 bg-white/95 backdrop-blur-2xl rounded-b-[2rem] max-h-[75vh] overflow-y-auto"
+              className="lg:hidden border-t border-black/5 px-4 pt-3 pb-5 bg-white/95 backdrop-blur-2xl rounded-b-[2rem] max-h-[75vh] overflow-y-auto"
             >
               <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <button
                     key={link.to}
                     onClick={() => scrollTo(link.to)}
-                    className="w-full text-left px-4 py-2.5 text-sm font-semibold text-main-text hover:text-primary hover:bg-primary-light/50 rounded-xl transition-all"
+                    className="w-full text-left px-4 py-3 text-sm font-semibold text-main-text hover:text-primary hover:bg-primary-light/50 rounded-xl transition-all min-h-[44px] flex items-center touch-manipulation"
                   >
                     {link.label}
                   </button>
