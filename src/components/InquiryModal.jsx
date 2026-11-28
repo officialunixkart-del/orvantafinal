@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, CheckCircle, Loader2, Sparkles, Globe } from 'lucide-react'
 import { submitInquiry } from '../services/api'
 import { openWhatsApp, getInquiryMessage } from '../utils/whatsapp'
-import { PRIMARY_SERVICES, SERVICE_SUBTYPES, BUDGET_OPTIONS } from '../data/pricing'
+import { PRIMARY_SERVICES, SERVICE_SUBTYPES, SERVICE_BUDGETS } from '../data/pricing'
 
 const initialForm = {
   full_name: '',
@@ -55,7 +55,9 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
 
   const currentSubTypes = SERVICE_SUBTYPES[form.service_type] || SERVICE_SUBTYPES['Website Development']
   const selectedPlan = currentSubTypes.find((item) => item.name === form.website_type) || null
-  const activeBudgetOptions = BUDGET_OPTIONS[form.currency] || BUDGET_OPTIONS.INR
+  const activeBudgetOptions = form.service_type
+    ? SERVICE_BUDGETS[form.service_type]?.[form.currency] || []
+    : []
 
   const handleCurrencyChange = (currency) => {
     setForm((prev) => {
@@ -231,15 +233,10 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
 
                 {/* Client Region / Currency Toggle */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-sm font-medium text-main-text flex items-center gap-1.5">
-                      <Globe size={14} className="text-primary" />
-                      Client Region / Pricing Currency
-                    </label>
-                    <span className="text-[11px] text-secondary-text">
-                      {form.currency === 'USD' ? '0% GST (with LUT)' : '+18% GST'}
-                    </span>
-                  </div>
+                  <label className="text-sm font-medium text-main-text flex items-center gap-1.5 mb-1.5">
+                    <Globe size={14} className="text-primary" />
+                    Client Region / Pricing Currency
+                  </label>
                   <div className="grid grid-cols-2 gap-2 p-1 bg-soft-bg rounded-xl border border-border">
                     <button
                       type="button"
@@ -304,7 +301,7 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                       </option>
                       {currentSubTypes.map((opt) => (
                         <option key={opt.name} value={opt.name}>
-                          {opt.name} — {form.currency === 'USD' ? opt.usd : opt.inr}
+                          {opt.name}
                         </option>
                       ))}
                     </select>
@@ -312,26 +309,21 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                   </div>
                 </div>
 
-                {/* Live Package & Deliverables Preview */}
+                {/* Live Package & Deliverables Preview (Single Price Location, No GST) */}
                 {selectedPlan && (
                   <div className="p-3.5 rounded-xl bg-soft-bg border border-primary/20 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide rounded-full bg-primary text-white">
-                          {selectedPlan.tier}
-                        </span>
-                        <span className="text-sm font-bold text-main-text">
-                          {form.currency === 'USD' ? selectedPlan.usd : selectedPlan.inr}
-                        </span>
-                        {form.currency === 'USD' && selectedPlan.usdBundle && (
-                          <span className="text-xs font-semibold text-primary">
-                            • {selectedPlan.usdBundle}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-[11px] text-secondary-text">
-                        {form.currency === 'USD' ? '0% GST with LUT' : '+18% GST'}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide rounded-full bg-primary text-white">
+                        {selectedPlan.tier}
                       </span>
+                      <span className="text-sm font-bold text-main-text">
+                        {form.currency === 'USD' ? selectedPlan.usd : selectedPlan.inr}
+                      </span>
+                      {form.currency === 'USD' && selectedPlan.usdBundle && (
+                        <span className="text-xs font-semibold text-primary">
+                          • {selectedPlan.usdBundle}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs text-secondary-text flex items-start gap-1.5 leading-relaxed">
                       <Sparkles size={13} className="text-primary flex-shrink-0 mt-0.5" />
@@ -342,8 +334,16 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
 
                 <div>
                   <label className="block text-sm font-medium text-main-text mb-1">Budget Range *</label>
-                  <select name="budget" value={form.budget} onChange={handleChange} className={inputClass('budget')}>
-                    <option value="">Select budget</option>
+                  <select
+                    name="budget"
+                    value={form.budget}
+                    onChange={handleChange}
+                    className={inputClass('budget')}
+                    disabled={!form.service_type}
+                  >
+                    <option value="">
+                      {form.service_type ? 'Select budget' : 'Select requirement first'}
+                    </option>
                     {activeBudgetOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                   {errors.budget && <p className="text-red-500 text-xs mt-1">{errors.budget}</p>}
