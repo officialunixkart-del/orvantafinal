@@ -1,65 +1,16 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Send, CheckCircle, Loader2 } from 'lucide-react'
+import { X, Send, CheckCircle, Loader2, Sparkles, Globe } from 'lucide-react'
 import { submitInquiry } from '../services/api'
 import { openWhatsApp, getInquiryMessage } from '../utils/whatsapp'
-
-// 3 Core Requirements: Web, App, AI Automation
-const primaryServices = [
-  { id: 'web', label: '1. Website Development', value: 'Website Development' },
-  { id: 'app', label: '2. Mobile App Development', value: 'Mobile App Development' },
-  { id: 'ai', label: '3. AI Automation & Chatbots', value: 'AI Automation & Chatbots' },
-]
-
-// Dynamic subtypes corresponding to the selected required service
-const subTypeOptions = {
-  'Website Development': [
-    'Business / Corporate Website',
-    'E-Commerce Online Store',
-    'Portfolio / Personal Website',
-    'Landing Page (High Converting)',
-    'Custom Web Application (SaaS)',
-    'Educational / LMS Portal',
-    'Real Estate / Booking Website',
-    'Website Redesign & Speed Optimization',
-    'Other Website Requirement',
-  ],
-  'Mobile App Development': [
-    'Cross-Platform App (iOS & Android)',
-    'E-Commerce / Shopping Mobile App',
-    'Service Booking / On-Demand App',
-    'Healthcare & Clinic Management App',
-    'FinTech / Wallet App',
-    'Social / Community Networking App',
-    'Delivery / Fleet Tracking App',
-    'Native Android / iOS Application',
-    'Other Mobile App Requirement',
-  ],
-  'AI Automation & Chatbots': [
-    'WhatsApp AI Business Assistant',
-    'Customer Support AI Chatbot',
-    'Automated Lead Generation Workflow',
-    'CRM & Database Auto-Sync Pipeline',
-    'AI Document / Resume Parser & Generator',
-    'Automated Email & Follow-Up Sequence',
-    'Custom LLM / OpenAI API Integration',
-    'Other AI Automation Requirement',
-  ],
-}
-
-const budgetOptions = [
-  'Under ₹5,000',
-  '₹5,000–₹10,000',
-  '₹10,000–₹25,000',
-  '₹25,000–₹50,000',
-  '₹50,000+',
-]
+import { PRIMARY_SERVICES, SERVICE_SUBTYPES, BUDGET_OPTIONS } from '../data/pricing'
 
 const initialForm = {
   full_name: '',
   whatsapp_number: '',
   email: '',
   company_name: '',
+  currency: 'INR',
   service_type: '',
   website_type: '',
   budget: '',
@@ -82,6 +33,8 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
           service = 'Mobile App Development'
         } else if (service.includes('AI') || service.includes('Automation')) {
           service = 'AI Automation & Chatbots'
+        } else if (service.includes('Social')) {
+          service = 'Social Media Management'
         } else if (service) {
           service = 'Website Development'
         }
@@ -100,16 +53,42 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
     }
   }, [isOpen, initialData])
 
+  const currentSubTypes = SERVICE_SUBTYPES[form.service_type] || SERVICE_SUBTYPES['Website Development']
+  const selectedPlan = currentSubTypes.find((item) => item.name === form.website_type) || null
+  const activeBudgetOptions = BUDGET_OPTIONS[form.currency] || BUDGET_OPTIONS.INR
+
+  const handleCurrencyChange = (currency) => {
+    setForm((prev) => {
+      const plan = (SERVICE_SUBTYPES[prev.service_type] || []).find((item) => item.name === prev.website_type)
+      const nextBudget = plan ? (currency === 'USD' ? plan.budgetUsd : plan.budgetInr) : ''
+      return {
+        ...prev,
+        currency,
+        budget: nextBudget,
+      }
+    })
+    if (errors.budget) setErrors((prev) => ({ ...prev, budget: '' }))
+  }
+
   const handleChange = (e) => {
     const { name, value } = e.target
 
     if (name === 'service_type') {
-      // Automatically reset subtype when service requirement changes
+      // Automatically reset subtype and budget when service requirement changes
       setForm((prev) => ({
         ...prev,
         service_type: value,
-        website_type: '', // Reset so user selects matching type
+        website_type: '',
+        budget: '',
       }))
+    } else if (name === 'website_type') {
+      const plan = currentSubTypes.find((item) => item.name === value)
+      setForm((prev) => ({
+        ...prev,
+        website_type: value,
+        budget: plan ? (prev.currency === 'USD' ? plan.budgetUsd : plan.budgetInr) : prev.budget,
+      }))
+      if (errors.budget) setErrors((prev) => ({ ...prev, budget: '' }))
     } else {
       setForm((prev) => ({ ...prev, [name]: value }))
     }
@@ -124,8 +103,8 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
     else if (!/^[\d\s+\-()]{7,15}$/.test(form.whatsapp_number.trim())) newErrors.whatsapp_number = 'Invalid phone number'
     if (!form.email.trim()) newErrors.email = 'Email is required'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) newErrors.email = 'Invalid email format'
-    if (!form.service_type) newErrors.service_type = 'Please select a requirement (Web, App, or AI)'
-    if (!form.website_type) newErrors.website_type = 'Please select a specific category/type'
+    if (!form.service_type) newErrors.service_type = 'Please select a requirement'
+    if (!form.website_type) newErrors.website_type = 'Please select a specific plan or type'
     if (!form.budget) newErrors.budget = 'Please select a budget'
     if (!form.project_description.trim()) newErrors.project_description = 'Description is required'
     setErrors(newErrors)
@@ -169,11 +148,9 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
   const getSubtypeLabel = () => {
     if (form.service_type === 'Mobile App Development') return 'App Type *'
     if (form.service_type === 'AI Automation & Chatbots') return 'Automation / Solution Type *'
+    if (form.service_type === 'Social Media Management') return 'Social Media Plan *'
     return 'Website Type *'
   }
-
-  // Get current active subtype options list
-  const currentSubTypes = subTypeOptions[form.service_type] || subTypeOptions['Website Development']
 
   return (
     <AnimatePresence>
@@ -252,7 +229,44 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                   </div>
                 </div>
 
-                {/* 1. Required Requirement (Web, App, AI Automation) + Dynamic Subtype */}
+                {/* Client Region / Currency Toggle */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-sm font-medium text-main-text flex items-center gap-1.5">
+                      <Globe size={14} className="text-primary" />
+                      Client Region / Pricing Currency
+                    </label>
+                    <span className="text-[11px] text-secondary-text">
+                      {form.currency === 'USD' ? '0% GST (with LUT)' : '+18% GST'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 p-1 bg-soft-bg rounded-xl border border-border">
+                    <button
+                      type="button"
+                      onClick={() => handleCurrencyChange('INR')}
+                      className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                        form.currency === 'INR'
+                          ? 'bg-primary text-white shadow-sm'
+                          : 'text-main-text hover:bg-white/70'
+                      }`}
+                    >
+                      India (₹ INR)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleCurrencyChange('USD')}
+                      className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                        form.currency === 'USD'
+                          ? 'bg-primary text-white shadow-sm'
+                          : 'text-main-text hover:bg-white/70'
+                      }`}
+                    >
+                      US / International ($ USD)
+                    </button>
+                  </div>
+                </div>
+
+                {/* 1. Required Requirement (Web, App, AI Automation, Social Media) + Dynamic Subtype */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-main-text mb-1">
@@ -265,7 +279,7 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                       className={inputClass('service_type')}
                     >
                       <option value="">Select requirement</option>
-                      {primaryServices.map((srv) => (
+                      {PRIMARY_SERVICES.map((srv) => (
                         <option key={srv.id} value={srv.value}>
                           {srv.label}
                         </option>
@@ -286,11 +300,11 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                       disabled={!form.service_type}
                     >
                       <option value="">
-                        {form.service_type ? `Select ${form.service_type.toLowerCase()} type` : 'Select requirement first'}
+                        {form.service_type ? `Select ${form.service_type.toLowerCase()} plan` : 'Select requirement first'}
                       </option>
                       {currentSubTypes.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
+                        <option key={opt.name} value={opt.name}>
+                          {opt.name} — {form.currency === 'USD' ? opt.usd : opt.inr}
                         </option>
                       ))}
                     </select>
@@ -298,11 +312,39 @@ export default function InquiryModal({ isOpen, onClose, initialData }) {
                   </div>
                 </div>
 
+                {/* Live Package & Deliverables Preview */}
+                {selectedPlan && (
+                  <div className="p-3.5 rounded-xl bg-soft-bg border border-primary/20 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide rounded-full bg-primary text-white">
+                          {selectedPlan.tier}
+                        </span>
+                        <span className="text-sm font-bold text-main-text">
+                          {form.currency === 'USD' ? selectedPlan.usd : selectedPlan.inr}
+                        </span>
+                        {form.currency === 'USD' && selectedPlan.usdBundle && (
+                          <span className="text-xs font-semibold text-primary">
+                            • {selectedPlan.usdBundle}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[11px] text-secondary-text">
+                        {form.currency === 'USD' ? '0% GST with LUT' : '+18% GST'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-secondary-text flex items-start gap-1.5 leading-relaxed">
+                      <Sparkles size={13} className="text-primary flex-shrink-0 mt-0.5" />
+                      <span>{selectedPlan.deliverables}</span>
+                    </p>
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-sm font-medium text-main-text mb-1">Budget Range *</label>
                   <select name="budget" value={form.budget} onChange={handleChange} className={inputClass('budget')}>
                     <option value="">Select budget</option>
-                    {budgetOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                    {activeBudgetOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                   {errors.budget && <p className="text-red-500 text-xs mt-1">{errors.budget}</p>}
                 </div>

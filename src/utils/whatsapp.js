@@ -18,8 +18,9 @@ export function getInquiryMessage(data) {
 *WhatsApp:* ${data.whatsapp_number}
 *Email:* ${data.email}
 *Company:* ${data.company_name || 'N/A'}
+*Region / Currency:* ${data.currency === 'USD' ? 'International (USD $)' : 'India (INR ₹)'}
 *Service:* ${data.service_type}
-*Website Type:* ${data.website_type}
+*Plan / Type:* ${data.website_type}
 *Budget:* ${data.budget}
 *Description:* ${data.project_description}
 *Reference:* ${data.reference_url || 'N/A'}`
