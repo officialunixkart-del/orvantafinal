@@ -24,11 +24,15 @@ export default function Navbar({ onQuoteClick }) {
 
   const scrollTo = (id) => {
     setIsMobileOpen(false)
-    // Small delay so mobile menu closes before scroll starts
-    setTimeout(() => {
+    const performScroll = () => {
       const el = document.getElementById(id)
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 150)
+      if (!el) return
+      const navOffset = 84
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    }
+    // Small delay so mobile menu collapse does not interrupt smooth scroll
+    setTimeout(performScroll, 80)
   }
 
   return (
