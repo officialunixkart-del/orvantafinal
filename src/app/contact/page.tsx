@@ -56,11 +56,18 @@ async function ContactContent() {
             <div className="space-y-3 pt-2 text-sm">
               <div className="flex items-center gap-3 text-[#1A0B12]">
                 <Mail className="h-4 w-4 text-[#C2004F]" />
-                <span>hello@orvanta.in</span>
+                <span>teamorvanta@gmail.com</span>
               </div>
               <div className="flex items-center gap-3 text-[#1A0B12]">
-                <MessageCircle className="h-4 w-4 text-[#C2004F]" />
-                <span>WhatsApp support available via inquiry</span>
+                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                <a
+                  href="https://wa.me/918678018600?text=Hi%20Orvanta%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#C2004F] hover:underline"
+                >
+                  Chat on WhatsApp (+91 86780 18600)
+                </a>
               </div>
             </div>
           </div>

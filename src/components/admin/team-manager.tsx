@@ -15,6 +15,7 @@ export interface TeamRow {
   short_bio: string;
   bio: string;
   skills: string[];
+  socials?: Record<string, string> | null;
   email: string | null;
   show_email: boolean;
   is_featured: boolean;
@@ -31,12 +32,32 @@ const EMPTY_FORM = {
   short_bio: "",
   bio: "",
   skills: "",
+  linkedin: "",
+  existingSocials: {} as Record<string, string>,
   email: "",
   show_email: false,
   is_featured: false,
   sort_order: 0,
   is_active: true,
 };
+
+function normalizeLinkedinInput(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith("javascript:") || lower.startsWith("data:")) {
+    return null;
+  }
+  if (lower.startsWith("http://") || lower.startsWith("https://")) {
+    return trimmed;
+  }
+  if (lower.includes("linkedin.com")) {
+    return `https://${trimmed.replace(/^\/+/, "")}`;
+  }
+  const handle = trimmed.replace(/^@/, "").replace(/^\/+/, "");
+  return `https://www.linkedin.com/in/${encodeURIComponent(handle)}`;
+}
 
 export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
   const [members, setMembers] = useState<TeamRow[]>(initialTeam);
@@ -52,6 +73,7 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
   }
 
   function startEdit(row: TeamRow) {
+    const existingSocials = row.socials ?? {};
     setForm({
       id: row.id,
       name: row.name,
@@ -61,6 +83,8 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
       short_bio: row.short_bio,
       bio: row.bio,
       skills: (row.skills ?? []).join(", "),
+      linkedin: existingSocials.linkedin ?? existingSocials.LinkedIn ?? "",
+      existingSocials,
       email: row.email ?? "",
       show_email: row.show_email,
       is_featured: row.is_featured,
@@ -82,6 +106,15 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
         slug: form.slug || slugify(form.name),
       });
 
+      const nextSocials: Record<string, string> = { ...form.existingSocials };
+      const normalizedLinkedin = normalizeLinkedinInput(form.linkedin);
+      if (normalizedLinkedin) {
+        nextSocials.linkedin = normalizedLinkedin;
+      } else {
+        delete nextSocials.linkedin;
+        delete nextSocials.LinkedIn;
+      }
+
       const payload = {
         name: parsed.name,
         slug: parsed.slug,
@@ -93,6 +126,7 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
+        socials: nextSocials,
         email: parsed.email || null,
         show_email: parsed.show_email,
         is_featured: parsed.is_featured,
@@ -237,17 +271,33 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold uppercase text-[#1A0B12]/70">
-              Short Bio
-            </label>
-            <input
-              value={form.short_bio}
-              onChange={(e) =>
-                setForm((f) => ({ ...f, short_bio: e.target.value }))
-              }
-              className="mt-1 w-full rounded-xl border border-[#FFB89A] px-3 py-2 text-sm outline-none focus:border-[#C2004F]"
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#1A0B12]/70">
+                Short Bio
+              </label>
+              <input
+                value={form.short_bio}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, short_bio: e.target.value }))
+                }
+                className="mt-1 w-full rounded-xl border border-[#FFB89A] px-3 py-2 text-sm outline-none focus:border-[#C2004F]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase text-[#1A0B12]/70">
+                LinkedIn ID or Profile URL
+              </label>
+              <input
+                value={form.linkedin}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, linkedin: e.target.value }))
+                }
+                placeholder="https://linkedin.com/in/username or username"
+                className="mt-1 w-full rounded-xl border border-[#FFB89A] px-3 py-2 text-sm outline-none focus:border-[#C2004F]"
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-6">
@@ -306,52 +356,67 @@ export function TeamManager({ initialTeam }: { initialTeam: TeamRow[] }) {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {members.map((m) => (
-          <div
-            key={m.id}
-            className="card-surface flex flex-col justify-between border border-[#FFB89A]/40 p-5"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[#1A0B12]">
-                    {m.name}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#C2004F]">
-                    {m.role_title}
-                  </p>
+        {members.map((m) => {
+          const hasLinkedin = Boolean(
+            m.socials?.linkedin ?? m.socials?.LinkedIn
+          );
+
+          return (
+            <div
+              key={m.id}
+              className="card-surface flex flex-col justify-between border border-[#FFB89A]/40 p-5"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-[#1A0B12]">
+                      {m.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#C2004F]">
+                      {m.role_title}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {hasLinkedin && (
+                      <span className="rounded-full bg-[#0A66C2]/10 px-2 py-0.5 text-[10px] font-bold text-[#0A66C2]">
+                        in
+                      </span>
+                    )}
+                    {m.is_featured && (
+                      <span className="rounded-full bg-[#FF0A7B]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#C2004F]">
+                        FOUNDER
+                      </span>
+                    )}
+                  </div>
                 </div>
-                {m.is_featured && (
-                  <span className="rounded-full bg-[#FF0A7B]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#C2004F]">
-                    FOUNDER
-                  </span>
+                {m.short_bio && (
+                  <p className="mt-2 text-xs text-[#1A0B12]/70">
+                    {m.short_bio}
+                  </p>
                 )}
               </div>
-              {m.short_bio && (
-                <p className="mt-2 text-xs text-[#1A0B12]/70">{m.short_bio}</p>
-              )}
-            </div>
 
-            <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#FFB89A]/25 pt-3">
-              <button
-                type="button"
-                onClick={() => startEdit(m)}
-                className="inline-flex items-center rounded-lg p-1.5 text-[#C2004F] hover:bg-[#FFF7F5]"
-                aria-label="Edit"
-              >
-                <Edit3 className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDelete(m.id)}
-                className="inline-flex items-center rounded-lg p-1.5 text-red-600 hover:bg-red-50"
-                aria-label="Delete"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
+              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#FFB89A]/25 pt-3">
+                <button
+                  type="button"
+                  onClick={() => startEdit(m)}
+                  className="inline-flex items-center rounded-lg p-1.5 text-[#C2004F] hover:bg-[#FFF7F5]"
+                  aria-label="Edit"
+                >
+                  <Edit3 className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(m.id)}
+                  className="inline-flex items-center rounded-lg p-1.5 text-red-600 hover:bg-red-50"
+                  aria-label="Delete"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
         {members.length === 0 && (
           <p className="text-sm text-[#1A0B12]/55">No team members added yet.</p>
         )}

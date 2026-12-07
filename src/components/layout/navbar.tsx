@@ -1,103 +1,120 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, User, X } from "lucide-react";
 import { OrvantaLogo } from "@/components/brand/orvanta-logo";
-import { dictionary, LOCALE_COOKIE, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 
-export function Navbar({ locale }: { locale: Locale }) {
-  const router = useRouter();
+export function Navbar(props: { locale?: Locale }) {
+  void props.locale;
   const [open, setOpen] = useState(false);
-  const t = dictionary[locale].nav;
-
-  const toggleLocale = () => {
-    const next: Locale = locale === "en" ? "hi" : "en";
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; SameSite=Lax`;
-    router.refresh();
-  };
 
   const links = [
-    { href: "/services", label: t.services },
-    { href: "/portfolio", label: t.portfolio },
-    { href: "/store", label: t.store },
-    { href: "/team", label: t.team },
-    { href: "/contact", label: t.contact },
+    { href: "/services/web-development", label: "Websites" },
+    { href: "/services/app-development", label: "Mobile Apps" },
+    { href: "/services", label: "Services" },
+    { href: "/services/ai-automation", label: "AI Automation" },
+    { href: "/store", label: "Store" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#FFB89A]/30 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" aria-label="Orvanta Home">
-          <OrvantaLogo size={32} />
+    <header className="pointer-events-none sticky top-0 z-40 w-full px-4 pt-3 sm:px-8 sm:pt-4 lg:px-12">
+      <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between rounded-full border border-[#1A0B12]/6 bg-white/95 px-4 shadow-[0_10px_30px_-10px_rgba(26,11,18,0.12)] backdrop-blur-md sm:h-16 sm:px-7">
+        <Link
+          href="/"
+          aria-label="Orvanta Home"
+          className="inline-flex shrink-0 items-center"
+        >
+          <OrvantaLogo size={32} className="origin-left scale-95 sm:scale-100" />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
+        >
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-[#1A0B12]/80 transition-colors hover:text-[#C2004F]"
+              className="whitespace-nowrap text-[13px] font-medium text-[#1A0B12]/65 transition-colors hover:text-[#1A0B12]"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={toggleLocale}
-            className="rounded-full border border-[#FFB89A] bg-[#FFF7F5] px-3 py-1.5 text-xs font-semibold text-[#C2004F] transition-colors hover:bg-[#FFB89A]/30"
-          >
-            {locale === "en" ? "EN / हिं" : "हिं / EN"}
-          </button>
+        <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/login"
-            className="rounded-full bg-[#C2004F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A0030]"
+            aria-label="Account Login"
+            title="Login / Dashboard"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#1A0B12]/65 transition-colors hover:bg-[#FFF0F5] hover:text-[#C2004F]"
           >
-            {t.login}
+            <User className="h-4 w-4" />
+          </Link>
+
+          <Link
+            href="/contact"
+            className="group inline-flex h-10 items-center gap-2 rounded-full bg-[#0B0F1A] px-5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#1B2236]"
+          >
+            <span className="relative inline-flex h-4 overflow-hidden">
+              <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                Book A Free Call
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 block text-center translate-y-full transition-transform duration-300 group-hover:translate-y-0"
+              >
+                Book Call
+              </span>
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-[#1A0B12] md:hidden"
+          aria-expanded={open}
           aria-label="Toggle menu"
+          className="inline-flex items-center justify-center rounded-full p-2 text-[#1A0B12] hover:bg-[#FFF0F5] lg:hidden"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-[#FFB89A]/30 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-[#F5B7CB]/60 bg-white/98 p-4 shadow-lg backdrop-blur-md lg:hidden">
+          <div className="flex flex-col gap-2">
             {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium text-[#1A0B12] hover:text-[#C2004F]"
+                className="rounded-xl px-3 py-2 text-sm font-medium text-[#1A0B12]/80 hover:bg-[#FFF0F5] hover:text-[#C2004F]"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={toggleLocale}
-                className="rounded-full border border-[#FFB89A] bg-[#FFF7F5] px-3 py-1.5 text-xs font-semibold text-[#C2004F]"
-              >
-                {locale === "en" ? "Switch to Hinglish" : "Switch to English"}
-              </button>
+
+            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-[#F5B7CB]/40 pt-3">
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="rounded-full bg-[#C2004F] px-4 py-1.5 text-sm font-semibold text-white"
+                className="rounded-full border border-[#F5B7CB] px-4 py-2 text-xs font-semibold text-[#1A0B12] hover:bg-[#FFF0F5] hover:text-[#C2004F]"
               >
-                {t.login}
+                Login
+              </Link>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0B0F1A] px-4 py-2 text-xs font-semibold text-white"
+              >
+                <span>Book A Free Call</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

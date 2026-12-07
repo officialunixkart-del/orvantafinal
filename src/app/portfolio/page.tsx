@@ -15,7 +15,11 @@ export const metadata = {
     "Explore Orvanta portfolio samples across web development, mobile apps, AI automation, social media, and video editing.",
 };
 
-export default function PortfolioPage() {
+export default function PortfolioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
   return (
     <Suspense
       fallback={
@@ -24,13 +28,18 @@ export default function PortfolioPage() {
         </div>
       }
     >
-      <PortfolioContent />
+      <PortfolioContent searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function PortfolioContent() {
-  const [locale, samples, services] = await Promise.all([
+async function PortfolioContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const [{ service }, locale, samples, services] = await Promise.all([
+    searchParams,
     getRequestLocale(),
     getPublicSamples(),
     getPublicServices(),
@@ -40,7 +49,7 @@ async function PortfolioContent() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar locale={locale} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-14 sm:px-8 lg:px-12">
         <div className="mb-10 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF0A7B]">
             <OrvantaSparkle size={14} />
@@ -56,7 +65,12 @@ async function PortfolioContent() {
           </p>
         </div>
 
-        <PortfolioGrid samples={samples} services={services} locale={locale} />
+        <PortfolioGrid
+          samples={samples}
+          services={services}
+          locale={locale}
+          initialServiceSlug={service}
+        />
       </main>
 
       <Footer locale={locale} />

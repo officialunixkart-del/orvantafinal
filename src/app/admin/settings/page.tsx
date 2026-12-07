@@ -10,7 +10,7 @@ const DEFAULT_BRAND: BrandSettings = {
   tagline_en: "Build faster. Automate smarter. Launch products.",
   tagline_hi:
     "Tez build karein. Smart automate karein. Digital products launch karein.",
-  email: "hello@orvanta.in",
+  email: "teamorvanta@gmail.com",
   whatsapp: "",
 };
 

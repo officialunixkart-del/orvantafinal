@@ -73,7 +73,7 @@ insert into public.site_settings (key, value, is_public)
 values
   (
     'brand',
-    '{"name": "Orvanta", "tagline_en": "Build faster. Automate smarter. Launch products.", "tagline_hi": "Tez build karein. Smart automate karein. Digital products launch karein.", "whatsapp": "", "email": "hello@orvanta.in"}'::jsonb,
+    '{"name": "Orvanta", "tagline_en": "Build faster. Automate smarter. Launch products.", "tagline_hi": "Tez build karein. Smart automate karein. Digital products launch karein.", "whatsapp": "", "email": "teamorvanta@gmail.com"}'::jsonb,
     true
   ),
   (

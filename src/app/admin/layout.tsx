@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import {
   Briefcase,
@@ -31,6 +32,7 @@ const ADMIN_NAV = [
 ];
 
 async function AdminGuard({ children }: { children: React.ReactNode }) {
+  await io();
   const supabase = await createClient();
   const {
     data: { user },

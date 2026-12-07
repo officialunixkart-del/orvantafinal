@@ -5,6 +5,7 @@ import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
 import { OrvantaSparkle } from "@/components/brand/orvanta-logo";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { OrvantaAssistant } from "@/components/layout/orvanta-assistant";
 import { WishlistButton } from "@/components/public/wishlist-button";
 import { getPublicProducts, getRequestLocale } from "@/lib/public-data";
 
@@ -37,7 +38,10 @@ async function ProductDetailContent({
     getPublicProducts(),
   ]);
 
-  const product = products.find((p) => p.slug === slug);
+  const decodedSlug = decodeURIComponent(slug);
+  const product = products.find(
+    (p) => p.slug === slug || p.slug === decodedSlug
+  );
   if (!product) {
     notFound();
   }
@@ -103,9 +107,9 @@ async function ProductDetailContent({
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`/go/${product.slug}`}
+                href={`/go/${encodeURIComponent(product.slug)}`}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C2004F] px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#8A0030]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C2004F] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#8A0030]"
               >
                 <span>{product.button_label || "Get access"}</span>
                 <ExternalLink className="h-4 w-4" />
@@ -136,6 +140,7 @@ async function ProductDetailContent({
         </div>
       </main>
 
+      <OrvantaAssistant locale={locale} />
       <Footer locale={locale} />
     </div>
   );

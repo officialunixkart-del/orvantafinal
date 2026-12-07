@@ -10,12 +10,16 @@ export function PortfolioGrid({
   samples,
   services,
   locale,
+  initialServiceSlug,
 }: {
   samples: PublicSample[];
   services: PublicService[];
   locale: Locale;
+  initialServiceSlug?: string;
 }) {
-  const [selectedService, setSelectedService] = useState<string>("all");
+  const initialId =
+    services.find((s) => s.slug === initialServiceSlug)?.id ?? "all";
+  const [selectedService, setSelectedService] = useState<string>(initialId);
   const serviceMap = useMemo(
     () => new Map(services.map((s) => [s.id, s.title])),
     [services]

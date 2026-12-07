@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { LOCALE_COOKIE, normalizeLocale, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -174,6 +175,7 @@ export const FALLBACK_SERVICES: PublicService[] = [
 ];
 
 export async function getRequestLocale(): Promise<Locale> {
+  await io();
   const cookieStore = await cookies();
   return normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
 }
@@ -247,6 +249,29 @@ export async function getPublicProducts(): Promise<PublicProduct[]> {
       .order("is_featured", { ascending: false });
 
     return (data as PublicProduct[] | null) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export interface PublicTestimonial {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  rating: number;
+}
+
+export async function getPublicTestimonials(): Promise<PublicTestimonial[]> {
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("testimonials")
+      .select("id, name, role, quote, rating")
+      .eq("is_visible", true)
+      .order("created_at", { ascending: false });
+
+    return (data as PublicTestimonial[] | null) ?? [];
   } catch {
     return [];
   }

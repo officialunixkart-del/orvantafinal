@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import {
   ArrowLeft,
@@ -19,6 +20,7 @@ const DASHBOARD_NAV = [
 ];
 
 async function DashboardGuard({ children }: { children: React.ReactNode }) {
+  await io();
   const supabase = await createClient();
   const {
     data: { user },

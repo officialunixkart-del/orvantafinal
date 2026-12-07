@@ -35,7 +35,7 @@ async function TeamContent() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar locale={locale} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-14 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF0A7B]">
             <OrvantaSparkle size={14} />

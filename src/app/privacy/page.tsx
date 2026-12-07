@@ -1,60 +1,133 @@
-import { Suspense } from "react";
-import { OrvantaSparkle } from "@/components/brand/orvanta-logo";
-import { Footer } from "@/components/layout/footer";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
-import { getRequestLocale } from "@/lib/public-data";
+import { Footer } from "@/components/layout/footer";
+import { OrvantaAssistant } from "@/components/layout/orvanta-assistant";
 
-export const metadata = {
-  title: "Privacy Policy",
+export const metadata: Metadata = {
+  title: "Privacy Policy | ORVANTA",
+  description:
+    "How ORVANTA collects, uses, and protects your personal information across our agency services and digital store.",
 };
 
-export default function PrivacyPage() {
+export default function PrivacyPolicyPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-white">
-          <OrvantaSparkle size={28} className="animate-pulse text-[#FF0A7B]" />
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
+      <div className="bg-blush-grid pb-10">
+        <Navbar locale="en" />
+
+        <div className="mx-auto mt-10 max-w-4xl px-4 text-center sm:px-8">
+          <span className="inline-flex items-center rounded-full border border-[#F5B7CB] bg-[#FFF0F5] px-4 py-1 text-[11px] font-bold tracking-widest uppercase text-[#C2004F]">
+            LEGAL • PRIVACY
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#1A0B12] sm:text-5xl">
+            Privacy{" "}
+            <span className="font-editorial font-semibold text-[#C2004F] italic">
+              Policy.
+            </span>
+          </h1>
+          <p className="mt-3 text-xs font-medium text-[#5C4D54] sm:text-sm">
+            Last updated: December 2026 • Applicable to ORVANTA services &amp;
+            digital products
+          </p>
         </div>
-      }
-    >
-      <PrivacyContent />
-    </Suspense>
-  );
-}
+      </div>
 
-async function PrivacyContent() {
-  const locale = await getRequestLocale();
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-8 sm:py-14">
+        <div className="space-y-8 rounded-[28px] border border-[#F5B7CB]/50 bg-[#FFF9FB] p-6 text-sm leading-relaxed text-[#3A2830] shadow-xs sm:p-10 sm:text-base">
+          <section className="space-y-2.5">
+            <h2 className="font-display text-lg font-extrabold text-[#1A0B12] sm:text-xl">
+              1. Information We Collect
+            </h2>
+            <p>
+              When you submit a project inquiry, create an account, or save
+              products on ORVANTA, we may collect your full name, email
+              address, phone/WhatsApp number, project requirements, and basic
+              technical analytics (such as browser type and referral clicks on
+              store items).
+            </p>
+          </section>
 
-  return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <Navbar locale={locale} />
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 py-14 text-sm leading-relaxed text-[#1A0B12]/80 sm:px-6">
-        <h1 className="font-display text-3xl font-extrabold text-[#1A0B12]">
-          Privacy Policy
-        </h1>
-        <p>
-          Orvanta collects only the minimal personal data required to respond to
-          project inquiries, manage registered user accounts, and deliver
-          platform services in accordance with India&apos;s Digital Personal Data
-          Protection (DPDP) Act.
-        </p>
-        <h2 className="font-display text-lg font-bold text-[#1A0B12]">
-          Data Collection & Retention
-        </h2>
-        <p>
-          When you submit an inquiry or create an account, we store your name,
-          email, optional phone/WhatsApp number, and inquiry details securely in
-          Supabase Postgres with Row-Level Security enabled.
-        </p>
-        <h2 className="font-display text-lg font-bold text-[#1A0B12]">
-          Data Deletion
-        </h2>
-        <p>
-          Registered users can request account deletion and data export from
-          their dashboard or by contacting <strong>hello@orvanta.in</strong>.
-        </p>
+          <section className="space-y-2.5">
+            <h2 className="font-display text-lg font-extrabold text-[#1A0B12] sm:text-xl">
+              2. How We Use Your Data
+            </h2>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>
+                To respond to your service inquiries, schedule discovery calls,
+                and deliver websites, mobile apps, or AI automation projects.
+              </li>
+              <li>
+                To manage your dashboard account, saved wishlist items, and
+                inquiry updates.
+              </li>
+              <li>
+                To improve platform performance, prevent spam/abuse, and ensure
+                website security.
+              </li>
+            </ul>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="font-display text-lg font-extrabold text-[#1A0B12] sm:text-xl">
+              3. Data Security &amp; Third-Party Links
+            </h2>
+            <p>
+              We use SSL encryption and Supabase Row-Level Security (RLS) to
+              safeguard your data. We never sell or rent your personal
+              information. Digital product checkout links may redirect you to
+              trusted third-party payment platforms, which operate under their
+              own privacy policies.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h2 className="font-display text-lg font-extrabold text-[#1A0B12] sm:text-xl">
+              4. Cookies &amp; Your Rights
+            </h2>
+            <p>
+              Essential cookies are used for authentication sessions and user
+              preferences. You can request access, correction, or deletion of
+              your account data anytime by contacting us.
+            </p>
+          </section>
+
+          <section className="rounded-2xl border border-[#F5B7CB]/60 bg-white p-5">
+            <h2 className="font-display text-base font-extrabold text-[#1A0B12]">
+              Contact Regarding Privacy
+            </h2>
+            <p className="mt-1.5 text-sm text-[#5C4D54]">
+              Email:{" "}
+              <a
+                href="mailto:teamorvanta@gmail.com"
+                className="font-semibold text-[#C2004F] hover:underline"
+              >
+                teamorvanta@gmail.com
+              </a>{" "}
+              • WhatsApp:{" "}
+              <a
+                href="https://wa.me/918678018600"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#C2004F] hover:underline"
+              >
+                +91 86780 18600
+              </a>
+            </p>
+            <div className="mt-3 flex gap-4 text-xs font-semibold text-[#C2004F]">
+              <Link href="/refund" className="hover:underline">
+                Refund Policy →
+              </Link>
+              <Link href="/terms" className="hover:underline">
+                Terms of Service →
+              </Link>
+            </div>
+          </section>
+        </div>
       </main>
-      <Footer locale={locale} />
+
+      <OrvantaAssistant locale="en" />
+      <Footer locale="en" />
     </div>
   );
 }
